@@ -123,7 +123,7 @@ app.include_router(
 # CORS CONFIGURATION
 # ============================================================
 
-# Railway environment variable:
+# Render environment variable
 #
 # FRONTEND_URL=https://recon-ai-one.vercel.app
 #

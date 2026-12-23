@@ -300,6 +300,43 @@ If you modify the dataset columns, the reconciliation logic may need to be updat
 - Python Virtual Environment
 - npm
 
+# 🚀 Deployment
+
+| Part | Platform |
+|---|---|
+| Frontend (React + Vite) | Vercel |
+| Backend (FastAPI) | Render |
+| Database (MySQL-compatible) | TiDB Cloud Starter |
+
+> The backend runs on a free plan and sleeps when idle, so the first request can take about a minute.
+
+# 💻 Run Locally
+
+**Backend** (Python 3.12). Create `backend/.env` first:
+
+```env
+DATABASE_URL=mysql://user:password@localhost:3306/recon_ai
+JWT_SECRET_KEY=a_long_random_string
+FRONTEND_URL=http://localhost:3000
+GEMINI_API_KEY=your_key
+RESEND_API_KEY=your_key
+EMAIL_FROM=ReconAI <you@yourdomain.com>
+```
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+**Frontend**
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
 ---
 
 # 📁 Project Structure
